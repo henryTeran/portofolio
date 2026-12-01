@@ -15,7 +15,7 @@ const root = process.cwd();
 const distDir = resolve(root, 'dist');
 const ssrDir = resolve(root, 'dist-ssr');
 const languages = ['fr', 'en', 'es'];
-const pageSlugs = ['', 'projects/zigoma', 'projects/applyflow', 'projects/jobtrace-ai', 'projects/wellsync', 'privacy'];
+const pageSlugs = ['', 'projects/zigoma', 'projects/networking-ai', 'projects/applyflow', 'projects/jobtrace-ai', 'projects/wellsync', 'projects/cloudprep', 'privacy'];
 
 const template = readFileSync(resolve(distDir, 'index.html'), 'utf8');
 

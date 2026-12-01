@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { featuredProjects } from '../../data/projects';
+import { featuredProjects, getProject } from '../../data/projects';
 import ProjectPreviewTabs from './ProjectPreviewTabs';
 
 describe('real project previews', () => {
@@ -31,8 +31,14 @@ describe('real project previews', () => {
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', tabs[0].id);
   });
   it('marks JobTrace as in development in Spanish', () => {
-    render(<ProjectPreviewTabs project={featuredProjects[2]} language="es" eager />);
+    render(<ProjectPreviewTabs project={getProject('jobtrace-ai')!} language="es" eager />);
     expect(screen.getByText('En desarrollo activo')).toBeInTheDocument();
     expect(screen.getByRole('img')).toHaveAttribute('loading', 'eager');
+  });
+  it('labels CloudPrep visuals as concept work, not as a product in development', () => {
+    render(<ProjectPreviewTabs project={getProject('cloudprep')!} language="fr" />);
+    expect(screen.getByText('En conception')).toBeInTheDocument();
+    expect(screen.queryByText('En développement actif')).not.toBeInTheDocument();
+    expect(screen.getByRole('tablist')).toHaveAccessibleName('CloudPrep — Maquettes conceptuelles');
   });
 });

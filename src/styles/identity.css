@@ -20,6 +20,8 @@
 [data-project="applyflow"] { --project-ink:var(--ink-violet); --project-color:var(--accent-violet); --project-secondary:var(--accent-blue); }
 [data-project="jobtrace-ai"] { --project-ink:var(--ink-emerald); --project-color:var(--accent-emerald); --project-secondary:var(--accent-cyan); }
 [data-project="wellsync"] { --project-ink:var(--ink-violet); --project-color:var(--accent-violet); --project-secondary:var(--accent-emerald); }
+[data-project="networking-ai"] { --project-ink:var(--ink-blue); --project-color:var(--accent-blue); --project-secondary:var(--accent-violet); }
+[data-project="cloudprep"] { --project-ink:var(--ink-amber); --project-color:var(--accent-amber); --project-secondary:var(--accent-cyan); }
 [data-project] { --v2-accent:var(--project-ink); }
 .project-card { position:relative; padding:clamp(1.25rem,3vw,2.5rem); border:1px solid var(--v2-border); border-top:3px solid var(--project-color); border-radius:1.5rem; background:linear-gradient(130deg,color-mix(in srgb,var(--project-color) 6%,var(--v2-surface)),var(--v2-surface) 70%); box-shadow:var(--v2-shadow); transition:border-color .2s,box-shadow .2s; }
 .project-card:hover { border-color:color-mix(in srgb,var(--project-color) 55%,var(--v2-border)); }

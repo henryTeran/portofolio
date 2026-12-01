@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 const siteUrl = (process.env.SITE_URL || 'https://henryteran.com').replace(/\/$/, '');
 const languages = ['fr', 'en', 'es'];
 const defaultLanguage = 'en';
-const pageSlugs = ['', 'projects/zigoma', 'projects/applyflow', 'projects/jobtrace-ai', 'projects/wellsync', 'privacy'];
+const pageSlugs = ['', 'projects/zigoma', 'projects/networking-ai', 'projects/applyflow', 'projects/jobtrace-ai', 'projects/wellsync', 'projects/cloudprep', 'privacy'];
 const today = new Date().toISOString().split('T')[0];
 
 const buildUrl = (lang, slug) => (slug ? `${siteUrl}/${lang}/${slug}` : `${siteUrl}/${lang}`);

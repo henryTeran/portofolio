@@ -17,9 +17,9 @@ it.each(['fr', 'en', 'es'] as const)('resets project navigation, moves focus and
   expect(scroll).toHaveBeenLastCalledWith({ top: 0, left: 0, behavior: 'instant' });
   expect(screen.getByRole('main')).toHaveFocus();
   scroll.mockClear();
-  const next = screen.getByRole('link', { name: new RegExp(`${caseStudyLabels[language].next} ApplyFlow`) });
+  const next = screen.getByRole('link', { name: new RegExp(`${caseStudyLabels[language].next} Networking AI`) });
   next.focus(); await userEvent.keyboard('{Enter}');
-  expect(await screen.findByRole('heading', { level: 1, name: 'ApplyFlow' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: 'Networking AI' })).toBeInTheDocument();
   expect(scroll).toHaveBeenCalledOnce(); expect(screen.getByRole('main')).toHaveFocus();
   await userEvent.click(screen.getByRole('link', { name: new RegExp(`${caseStudyLabels[language].previous} ZIGOMA`) }));
   expect(await screen.findByRole('heading', { level: 1, name: 'ZIGOMA' })).toBeInTheDocument();

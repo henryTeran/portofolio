@@ -1,10 +1,12 @@
 import type { PortfolioProject } from '../../types/portfolio';
 import { zigoma } from './zigoma';
+import { networkingAi } from './networking-ai';
 import { applyflow } from './applyflow';
 import { jobtrace } from './jobtrace';
 import { wellsync } from './wellsync';
+import { cloudprep } from './cloudprep';
 
-export const featuredProjects: readonly PortfolioProject[] = [zigoma, applyflow, jobtrace, wellsync];
+export const featuredProjects: readonly PortfolioProject[] = [zigoma, networkingAi, applyflow, jobtrace, wellsync, cloudprep];
 export const getProject = (slug: string): PortfolioProject | undefined =>
   featuredProjects.find((project) => project.slug === slug);
 

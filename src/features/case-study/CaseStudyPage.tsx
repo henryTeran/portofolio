@@ -8,10 +8,11 @@ import { caseStudyLabels } from '../../content/case-studies/labels';
 import { sectionPath } from '../../router/paths';
 import ProjectMasterVisual from '../projects/ProjectMasterVisual';
 import ProductShowcaseSlider from '../projects/ProductShowcaseSlider';
-import { screenshotLabels } from '../projects/screenshotLabels';
+import { showcaseHeading } from '../projects/screenshotLabels';
 import ArchitectureDiagram from './ArchitectureDiagram';
 import CaseStudyNavigation from './CaseStudyNavigation';
 import CaseStudySection from './CaseStudySection';
+import ProjectExternalLinks from './ProjectExternalLinks';
 
 export default function CaseStudyPage({ project, language, narrative }: { project: PortfolioProject; language: LanguageCode; narrative?: ProjectCaseStudy }) {
   const labels = caseStudyLabels[language];
@@ -28,17 +29,18 @@ export default function CaseStudyPage({ project, language, narrative }: { projec
       </div>
       <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-[var(--v2-border)] py-6 text-sm"><div><span className="text-[var(--v2-text-secondary)]">{labels.period}</span><span className="ml-3 font-medium">{project.period}</span></div><div><span className="text-[var(--v2-text-secondary)]">{labels.role}</span><span className="ml-3 font-medium">{(narrative?.roles ?? project.role).join(' · ')}</span></div></div>
       <p className="mb-8 text-sm text-[var(--v2-text-secondary)]">{project.technologies.join(' · ')}</p>
+      <ProjectExternalLinks project={project} language={language} />
       <div className="case-master"><ProjectMasterVisual project={project} language={language} eager /></div>
       {narrative?.context && section(labels.context, <p>{narrative.context}</p>)}
       {narrative?.businessProblem && section(labels.problem, <p>{narrative.businessProblem}</p>)}
       {narrative?.roles && section(labels.role, list(narrative.roles))}
       {narrative?.solution && section(labels.solution, <p>{narrative.solution}</p>)}
-      {!!project.productSlides?.length && section(screenshotLabels[language], <ProductShowcaseSlider key={project.slug} project={project} language={language} />)}
+      {!!project.productSlides?.length && section(showcaseHeading(project, language), <>{project.status === 'in-design' && <p className="mb-7 text-sm">{labels.conceptNote}</p>}<ProductShowcaseSlider key={project.slug} project={project} language={language} /></>)}
       {narrative?.architecture && section(labels.architecture, <><p className="mb-7">{narrative.architecture.summary}</p><ArchitectureDiagram layers={narrative.architecture.layers} label={labels.architecture} /></>)}
       {narrative?.aiLayer && section(labels.ai, <><p className="mb-7">{narrative.aiLayer.summary}</p>{list(narrative.aiLayer.capabilities)}</>)}
       {narrative?.challenges?.length ? section(labels.challenges, <div className="grid gap-6 sm:grid-cols-2">{narrative.challenges.map((challenge) => <div key={challenge.title}><h3 className="font-semibold text-[var(--v2-text)]">{challenge.title}</h3><p className="mt-2 text-sm leading-relaxed">{challenge.detail}</p></div>)}</div>) : null}
       {section(labels.capabilities, list(narrative?.capabilities ?? project.capabilities))}
-      {section(labels.stack, list(project.technologies))}
+      {section(project.status === 'in-design' ? labels.targetStack : labels.stack, list(project.technologies))}
       {narrative?.outcomes?.length ? section(labels.outcomes, list(narrative.outcomes)) : null}
       <CaseStudyNavigation language={language} slug={project.slug} />
     </div>

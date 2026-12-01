@@ -4,7 +4,7 @@ import { getProjectCopy } from '../../content/projects';
 import { existsSync, readFileSync } from 'node:fs';
 
 describe('featured project data', () => {
-  it('provides four localized WebP master compositions', () => {
+  it('provides localized 4:3 WebP master compositions', () => {
     for (const project of featuredProjects) {
       const visual = project.masterVisual!;
       expect(visual.kind).toBe('composite');
@@ -35,12 +35,25 @@ describe('featured project data', () => {
     }
   });
   it('has unique routes and copy in every supported language', () => {
-    expect(new Set(featuredProjects.map((project) => project.slug)).size).toBe(4);
+    expect(new Set(featuredProjects.map((project) => project.slug)).size).toBe(featuredProjects.length);
     for (const project of featuredProjects) {
       expect(getProject(project.slug)).toBe(project);
       for (const language of ['fr', 'en', 'es'] as const) {
         expect(getProjectCopy(language, project.slug)?.summary).toBeTruthy();
       }
+    }
+  });
+  it('never presents concept mockups of an unbuilt product as screenshots', () => {
+    const conceptWord = { fr: /conceptuel/i, en: /concept/i, es: /conceptual/i } as const;
+    for (const project of featuredProjects.filter(({ status }) => status === 'in-design')) {
+      for (const visual of [project.masterVisual!, ...(project.productSlides ?? [])]) {
+        for (const lang of ['fr', 'en', 'es'] as const) expect(visual.alt[lang]).toMatch(conceptWord[lang]);
+      }
+    }
+  });
+  it('only links to secure external destinations', () => {
+    for (const project of featuredProjects) {
+      for (const href of Object.values(project.links ?? {})) expect(href).toMatch(/^https:\/\//);
     }
   });
 });

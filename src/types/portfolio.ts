@@ -35,10 +35,19 @@ export interface PortfolioProject {
   technologies: string[];
   capabilities: string[];
   featured: boolean;
-  links?: { github?: string; demo?: string };
+  links?: ProjectLinks;
   masterVisual?: ProjectVisual;
   productSlides?: ProjectVisual[];
-  status?: 'in-development';
+  /** Absent for released products. `in-design` means specified but not yet implemented: its visuals are concept mockups. */
+  status?: ProjectStatus;
+}
+
+export type ProjectStatus = 'in-development' | 'in-design';
+
+export interface ProjectLinks {
+  website?: string;
+  demo?: string;
+  github?: string;
 }
 
 export interface Experience {

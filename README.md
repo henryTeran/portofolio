@@ -26,7 +26,7 @@ Genève, Suisse · Produits métier & SaaS · IA appliquée
 
 Je conçois des applications qui relient les processus, les données et l’expérience utilisateur : ERP modulaires, outils de candidature, automatisation et applications mobiles. Mon travail couvre l’architecture, le backend et l’interface, avec une IA intégrée aux usages et encadrée par des permissions et une validation humaine.
 
-Ce portfolio présente **quatre études de cas** avec contexte métier, rôle, architecture, défis techniques et aperçus produit. Ce dépôt contient le code du portfolio et de ses API de contact ; les applications présentées sont décrites dans les études de cas.
+Ce portfolio présente **six études de cas** avec contexte métier, rôle, architecture, défis techniques et aperçus produit. Ce dépôt contient le code du portfolio et de ses API de contact ; les applications présentées sont décrites dans les études de cas.
 
 **Ouvert aux opportunités en développement full-stack, logiciels métier et IA appliquée.** Pour échanger sur un poste, une mission ou un produit : [LinkedIn](https://linkedin.com/in/henry-teran) ou [email](mailto:teranhenryc@gmail.com).
 
@@ -36,31 +36,43 @@ Ce portfolio présente **quatre études de cas** avec contexte métier, rôle, a
   <tr>
     <td width="50%" align="center">
       <a href="https://henryteran.com/fr/projects/zigoma"><img src="public/images/projects/zigoma/masterimage.webp" alt="ZIGOMA : tableau de bord ERP, CRM et facturation" width="440" /></a><br />
-      <strong>ZIGOMA</strong> · ERP métier modulaire
+      <strong>ZIGOMA</strong> · ERP suisse pour PME et fiduciaires
     </td>
     <td width="50%" align="center">
-      <a href="https://henryteran.com/fr/projects/applyflow"><img src="public/images/projects/applyflow/masterimage.webp" alt="ApplyFlow : dashboard et parcours de candidature assistée par IA" width="440" /></a><br />
-      <strong>ApplyFlow</strong> · Candidatures assistées par IA
+      <a href="https://henryteran.com/fr/projects/networking-ai"><img src="public/images/projects/networking-ai/masterimage.webp" alt="Networking AI : session du jour, contacts et préparation d’événements" width="440" /></a><br />
+      <strong>Networking AI</strong> · Assistant de networking · En développement
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
+      <a href="https://henryteran.com/fr/projects/applyflow"><img src="public/images/projects/applyflow/masterimage.webp" alt="ApplyFlow : dashboard et parcours de candidature assistée par IA" width="440" /></a><br />
+      <strong>ApplyFlow</strong> · Candidatures assistées par IA
+    </td>
+    <td width="50%" align="center">
       <a href="https://henryteran.com/fr/projects/jobtrace-ai"><img src="public/images/projects/jobtrace-ai/masterimage.webp" alt="JobTrace AI : suivi des candidatures, emails et rapports" width="440" /></a><br />
       <strong>JobTrace AI</strong> · Suivi depuis les emails · En développement
     </td>
+  </tr>
+  <tr>
     <td width="50%" align="center">
       <a href="https://henryteran.com/fr/projects/wellsync"><img src="public/images/projects/wellsync/masterimage.webp" alt="WellSync : interfaces mobiles et assistant bien-être" width="440" /></a><br />
       <strong>WellSync</strong> · Application mobile de bien-être
+    </td>
+    <td width="50%" align="center">
+      <a href="https://henryteran.com/fr/projects/cloudprep"><img src="public/images/projects/cloudprep/masterimage.webp" alt="CloudPrep : planche conceptuelle des écrans mobiles et web" width="440" /></a><br />
+      <strong>CloudPrep</strong> · Préparation aux certifications · En conception
     </td>
   </tr>
 </table>
 
 | Projet et rôle | Enjeu métier et sujets techniques | Technologies du projet |
 | --- | --- | --- |
-| [**ZIGOMA**](https://henryteran.com/fr/projects/zigoma) — Lead Developer, architecture & full-stack | Relier CRM, ventes, facturation, stocks et finance. Isolation multi-entreprise, RBAC, idempotence et assistant IA contextualisé. | Python, Flask, Firestore, OpenAI, Pandas, NumPy, Tailwind, WeasyPrint |
+| [**ZIGOMA**](https://henryteran.com/fr/projects/zigoma) — Lead Developer, architecture & full-stack | ERP suisse de douze modules : CRM, ventes, achats, stock, comptabilité et TVA, RH et salaires. Normes suisses (QR-facture, eCH-0217, camt/pain), isolation multi-entreprise, validation à quatre yeux et assistant IA contextualisé. [zigoma.ch](https://zigoma.ch) | Python, Flask, Firestore, OpenAI, Pandas, NumPy, Tailwind, WeasyPrint |
+| [**Networking AI**](https://henryteran.com/fr/projects/networking-ai) — Architecture, full-stack & IA appliquée | Savoir qui rencontrer, où, quoi dire et quand relancer. Agents IA supervisés, RAG hybride, pseudonymisation, Row-Level Security et serveur MCP. **En développement, code privé.** | Python, FastAPI, React, TypeScript, PostgreSQL, Celery, Qdrant, OpenAI |
 | [**ApplyFlow**](https://henryteran.com/fr/projects/applyflow) — Full-stack & IA appliquée | Centraliser les offres et les candidatures. Matching IA, génération de lettres, traitements en arrière-plan et isolation utilisateur. | React, TypeScript, FastAPI, PostgreSQL, Redis, Docker, OpenAI |
 | [**JobTrace AI**](https://henryteran.com/fr/projects/jobtrace-ai) — Backend & IA appliquée | Structurer le suivi à partir des emails Gmail et Outlook. OAuth, synchronisation, extraction, déduplication et rapports PDF. **En développement.** | Python, FastAPI, Gmail API, Microsoft Graph |
 | [**WellSync**](https://henryteran.com/fr/projects/wellsync) — Full-stack & produit mobile | Réunir suivi du bien-être et assistance contextualisée. Rôles, données en temps réel et notifications. | Angular, Ionic, Firebase, OpenAI, TypeScript |
+| [**CloudPrep**](https://henryteran.com/fr/projects/cloudprep) — Conception produit & architecture | Préparation universelle aux certifications, avec packs d’examen versionnés, mode hors ligne et notation déterministe. **En conception : spécification et architecture terminées.** | Stack cible : Expo, React Native, FastAPI, PostgreSQL, Redis, Qdrant |
 
 ## Ce que vous pouvez examiner dans ce dépôt
 

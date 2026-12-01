@@ -3,7 +3,7 @@ import middleware from '../../middleware';
 
 describe('Vercel route middleware', () => {
   it.each(['fr', 'en', 'es'])('preserves project, privacy and verification routes in %s', language => {
-    for (const path of ['projects/zigoma', 'projects/applyflow', 'projects/jobtrace-ai', 'projects/wellsync', 'projects/unknown', 'privacy', 'verify']) {
+    for (const path of ['projects/zigoma', 'projects/networking-ai', 'projects/applyflow', 'projects/jobtrace-ai', 'projects/wellsync', 'projects/cloudprep', 'projects/unknown', 'privacy', 'verify']) {
       expect(middleware(new Request(`https://preview.example.com/${language}/${path}`))).toBeUndefined();
     }
   });

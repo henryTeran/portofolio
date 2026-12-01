@@ -5,8 +5,9 @@ export const zigoma: PortfolioProject = {
   taglineKey: 'portfolio.zigoma.tagline', summaryKey: 'portfolio.zigoma.summary',
   role: ['Lead Developer', 'Full-Stack Engineering', 'Architecture', 'Applied AI', 'Product Engineering'], period: '2026',
   technologies: ['Python', 'Flask', 'Firestore', 'OpenAI', 'Pandas', 'NumPy', 'Tailwind', 'WeasyPrint'],
-  capabilities: ['CRM', 'Sales', 'Quotes', 'Orders', 'Delivery Notes', 'Invoicing', 'Stock', 'Projects', 'Finance', 'Analytics', 'AI Assistant'],
+  capabilities: ['CRM', 'Sales & Invoicing', 'Purchasing', 'Accounting & Swiss VAT', 'HR & Payroll', 'AI Assistant', 'Stock & Production', 'Projects', 'Documents', 'Four-eyes Approvals', 'Client Portal', 'Multi-company'],
   featured: true,
+  links: { website: 'https://zigoma.ch', demo: 'https://zigoma.ch/contact' },
   masterVisual: {
   "id": "master",
   "src": "/images/projects/zigoma/masterimage.webp",

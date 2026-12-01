@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PortfolioLanguage, PortfolioProject } from '../../types/portfolio';
-import { developmentLabels } from './screenshotLabels';
+import { statusLabels } from './screenshotLabels';
 import './masterVisual.css';
 
 export default function ProjectMasterVisual({ project, language, eager = false }: { project: PortfolioProject; language: PortfolioLanguage; eager?: boolean }) {
@@ -18,6 +18,6 @@ export default function ProjectMasterVisual({ project, language, eager = false }
   if (!visual) return null;
   return <figure ref={ref} data-project={project.slug} className={`project-master${revealed ? ' project-master--revealed' : ''}`}>
     <div className="project-master-frame"><img src={visual.src} alt={visual.alt[language]} width={visual.width} height={visual.height} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
-    {project.status && <figcaption className="project-master-status">{developmentLabels[language]}</figcaption>}
+    {project.status && <figcaption className="project-master-status">{statusLabels[project.status][language]}</figcaption>}
   </figure>;
 }

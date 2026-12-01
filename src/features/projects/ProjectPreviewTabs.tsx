@@ -1,4 +1,4 @@
-import { developmentLabels, screenshotLabels } from './screenshotLabels';
+import { showcaseHeading, statusLabels } from './screenshotLabels';
 import { useId, useRef, useState } from 'react';
 import type { PortfolioLanguage, PortfolioProject } from '../../types/portfolio';
 import ProjectScreenshot from './ProjectScreenshot';
@@ -12,8 +12,8 @@ export default function ProjectPreviewTabs({ project, language, eager = false }:
   const visual = visuals[active] ?? visuals[0];
   if (!visual) return null;
   return <div className="screenshot-preview" data-project={project.slug}>
-    <div className="screenshot-heading"><span>{project.title}</span>{project.status && <span className="screenshot-status">{developmentLabels[language]}</span>}</div>
-    <div className="screenshot-tabs" role="tablist" aria-label={`${project.title} — ${screenshotLabels[language]}`}>
+    <div className="screenshot-heading"><span>{project.title}</span>{project.status && <span className="screenshot-status">{statusLabels[project.status][language]}</span>}</div>
+    <div className="screenshot-tabs" role="tablist" aria-label={`${project.title} — ${showcaseHeading(project, language)}`}>
       {visuals.map((item, index) => <button key={item.id} ref={(node) => { tabs.current[index] = node; }} type="button" role="tab" id={`${id}-tab-${index}`} aria-controls={`${id}-panel`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={(event) => {
         let next: number;
         if (event.key === 'ArrowRight') next = (index + 1) % visuals.length;

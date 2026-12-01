@@ -22,7 +22,7 @@ export default function SelectedWork() {
           return <article key={project.slug} data-project={project.slug} className="project-card master-work-card border-t border-[var(--v2-border)] pt-7">
             <ProjectMasterVisual project={project} language={language} />
             <div className="min-w-0 master-work-details">
-              <div className="mb-7 flex items-center gap-4 text-xs font-mono tracking-widest text-[var(--v2-text-secondary)]"><span className="text-[var(--v2-accent)]">0{index + 1}</span><span>{detail?.category}</span></div>
+              <div className="mb-7 flex items-center gap-4 text-xs font-mono tracking-widest text-[var(--v2-text-secondary)]"><span className="text-[var(--v2-accent)]">{String(index + 1).padStart(2, '0')}</span><span>{detail?.category}</span></div>
               <h3 className="font-display font-semibold leading-none tracking-[-.05em] text-[clamp(3rem,5vw,4.8rem)]">{project.title}</h3>
               <p className="mt-5 text-xl font-medium">{detail?.tagline}</p>
               <p className="mt-4 max-w-lg leading-relaxed text-[var(--v2-text-secondary)]">{detail?.summary}</p>

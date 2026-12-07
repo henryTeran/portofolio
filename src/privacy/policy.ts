@@ -1,6 +1,6 @@
 import type { LanguageCode } from '../constants/i18n';
 
-export const privacyContact = 'teranhenryc@gmail.com';
+export const privacyContact = 'info@henryteran.com';
 type Policy = { title: string; description: string; sections: { title: string; text: string }[] };
 export const policies: Record<LanguageCode, Policy> = {
   fr: {

@@ -8,7 +8,7 @@
 
 Genève, Suisse · Produits métier & SaaS · IA appliquée
 
-[**Découvrir le portfolio →**](https://henryteran.com/fr) · [LinkedIn](https://linkedin.com/in/henry-teran) · [Me contacter](mailto:teranhenryc@gmail.com)
+[**Découvrir le portfolio →**](https://henryteran.com/fr) · [LinkedIn](https://linkedin.com/in/henry-teran) · [Me contacter](mailto:info@henryteran.com)
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](package.json)
@@ -28,7 +28,7 @@ Je conçois des applications qui relient les processus, les données et l’exp�
 
 Ce portfolio présente **six études de cas** avec contexte métier, rôle, architecture, défis techniques et aperçus produit. Ce dépôt contient le code du portfolio et de ses API de contact ; les applications présentées sont décrites dans les études de cas.
 
-**Ouvert aux opportunités en développement full-stack, logiciels métier et IA appliquée.** Pour échanger sur un poste, une mission ou un produit : [LinkedIn](https://linkedin.com/in/henry-teran) ou [email](mailto:teranhenryc@gmail.com).
+**Ouvert aux opportunités en développement full-stack, logiciels métier et IA appliquée.** Pour échanger sur un poste, une mission ou un produit : [LinkedIn](https://linkedin.com/in/henry-teran) ou [email](mailto:info@henryteran.com).
 
 ## Projets sélectionnés
 
@@ -205,7 +205,7 @@ Le fichier [vercel.json](vercel.json) définit les réécritures SPA, les en-tê
 
 **Un besoin métier à transformer en logiciel ? Parlons-en.**
 
-[Portfolio](https://henryteran.com/fr) · [LinkedIn](https://linkedin.com/in/henry-teran) · [Email](mailto:teranhenryc@gmail.com) · [GitHub](https://github.com/henryTeran)
+[Portfolio](https://henryteran.com/fr) · [LinkedIn](https://linkedin.com/in/henry-teran) · [Email](mailto:info@henryteran.com) · [GitHub](https://github.com/henryTeran)
 
 Code distribué sous [licence MIT](LICENSE) · Henry Teran
 

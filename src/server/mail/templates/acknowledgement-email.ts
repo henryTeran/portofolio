@@ -1,6 +1,6 @@
 import type { EmailContent } from '../types.js';
 import type { PortfolioLanguage } from '../../../types/portfolio.js';
-import { emailLayout, escapeHtml } from './layout.js';
+import { button, emailLayout, escapeHtml } from './layout.js';
 
 const copy = {
   fr: ['Merci pour votre message', 'Votre message a bien été reçu. Je reviendrai vers vous prochainement.'],
@@ -12,6 +12,6 @@ export function acknowledgementEmail(name: string, language: PortfolioLanguage, 
   const [subject, intro] = copy[language];
   const detail = kind === 'brief' ? (language === 'fr' ? 'Votre brief projet est enregistré.' : language === 'es' ? 'Tu brief de proyecto está registrado.' : 'Your project brief is recorded.') : '';
   return emailLayout(subject, intro,
-    `<p style="margin:24px 0;color:#18212f;line-height:1.6">${escapeHtml(name)}, ${escapeHtml(detail || intro)}</p><p style="margin:0"><a href="https://henryteran.com" style="display:inline-block;background:#101820;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:8px">henryteran.com</a></p>`,
+    `<p style="margin:0 0 24px;font-size:16px;line-height:24px;color:#2b3a48">${escapeHtml(name)}, ${escapeHtml(detail || intro)}</p>${button('henryteran.com', 'https://henryteran.com')}<div style="height:20px;line-height:20px;font-size:1px">&nbsp;</div>`,
     `${subject}\n\n${name}, ${intro} ${detail}\nhttps://henryteran.com`);
 }

@@ -72,7 +72,7 @@ export default function Contact() {
           <h3 className="mt-5 text-3xl font-semibold tracking-tight">{copy.opportunity}</h3>
           <p className="mt-3 max-w-lg leading-relaxed text-[var(--v2-text-secondary)]">{copy.opportunityText}</p>
           <div className="mt-7 flex flex-wrap gap-5 text-sm">
-            <a href="mailto:teranhenryc@gmail.com" onClick={() => trackCTA('contact_email')} className="inline-flex min-h-11 items-center gap-2 text-[var(--v2-accent)] hover:underline"><Mail size={17} aria-hidden="true" />Email</a>
+            <a href="mailto:info@henryteran.com" onClick={() => trackCTA('contact_email')} className="inline-flex min-h-11 items-center gap-2 text-[var(--v2-accent)] hover:underline"><Mail size={17} aria-hidden="true" />Email</a>
             <a href="https://linkedin.com/in/henry-teran" target="_blank" rel="noreferrer" onClick={() => trackCTA('contact_linkedin')} className="inline-flex min-h-11 items-center gap-2 text-[var(--v2-accent)] hover:underline"><Linkedin size={17} aria-hidden="true" />LinkedIn</a>
           </div>
           <form id="contact-form" noValidate onSubmit={submit} className="mt-8 space-y-5 border-t border-[var(--v2-border)] pt-7">

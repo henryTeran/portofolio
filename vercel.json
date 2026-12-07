@@ -85,15 +85,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/:lang(fr|en|es)/verify",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/:section(services|projects|contact)",
-      "destination": "/index.html"
-    }
   ]
 }

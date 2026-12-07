@@ -29,4 +29,9 @@ describe('Vercel route middleware', () => {
     expect(response.status).toBe(301);
     expect(response.headers.get('location')).toBe('https://preview.example.com/es');
   });
+  it.each(['services', 'projects', 'contact'])('redirects the legacy /%s URL to the localized section', section => {
+    const response = middleware(new Request(`https://preview.example.com/${section}`, { headers: { 'accept-language': 'fr-CH' } }));
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toBe(`https://preview.example.com/fr#${section}`);
+  });
 });

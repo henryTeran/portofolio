@@ -80,5 +80,19 @@ for (const language of languages) {
   }
 }
 
+// Email confirmation pages (/fr/verify#token=…): the token lives in the URL
+// fragment and is read by the browser, so these pages are an empty, noindex
+// app shell. They must exist as real files: with cleanUrls, Vercel does not
+// serve a rewrite to /index.html, which made the confirmation link return 404.
+for (const language of languages) {
+  let page = template.replace(/<html\b[^>]*>/i, `<html lang="${language}">`);
+  page = page.replace(/<meta\b[^>]*name="robots"[^>]*>/i, '');
+  page = page.replace('</head>', '  <meta name="robots" content="noindex,nofollow" />\n    <meta name="referrer" content="no-referrer" />\n  </head>');
+  const outputPath = resolve(distDir, `${language}/verify.html`);
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, page, 'utf8');
+  count += 1;
+}
+
 rmSync(ssrDir, { recursive: true, force: true });
 console.log(`Prerendered ${count} pages into ${distDir}`);

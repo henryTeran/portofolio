@@ -49,6 +49,17 @@ export default function middleware(request) {
 
   const lang = (url.searchParams.get('lang') || '').toLowerCase();
   if (!LANGUAGE_SET.has(lang)) {
+    // Legacy section URLs (/services, /projects, /contact): server redirect to the
+    // localized home section, since these paths have no page of their own.
+    const legacySection = ROUTE_MAP.get(normalizedPath);
+    if (legacySection && legacySection !== 'home') {
+      url.pathname = `/${preferredLanguage(request.headers.get('accept-language'))}`;
+      url.hash = `#${legacySection}`;
+      return new Response(null, {
+        status: 302,
+        headers: { Location: url.toString(), Vary: 'Accept-Language', 'Cache-Control': 'private, no-store' },
+      });
+    }
     // Bare root: answer with a real HTTP redirect (crawlers see it without running JavaScript).
     if (normalizedPath === '/') {
       url.pathname = `/${preferredLanguage(request.headers.get('accept-language'))}`;
